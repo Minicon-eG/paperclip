@@ -391,6 +391,12 @@ COPY --from=tailscale-client /out/tailscale /out/tailscaled /usr/local/bin/
 COPY --from=tailscale-client /out/LICENSE /usr/local/share/licenses/tailscale/LICENSE
 RUN gosu node tailscale version && gosu node tailscaled --version
 
+# Minicon: Bubblewrap für die Workspace-Sandbox lokaler Agenten (filesystemScope "workspace").
+# Eigene Schicht, damit der teure CLI-Layer darüber im Cache bleibt.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends bubblewrap \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY scripts/docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
