@@ -46,8 +46,8 @@ Standard-Branch des Forks: `minicon/main` (dort laufen die Zeitpläne).
   einbinden – sie existieren in der Sandbox schon als Verweise auf `usr/*`. Upstream scheitert sonst auf
   Debian/usrmerge mit „Can't mount on symlink destination /bin“ (auch die eigenen bwrap-Tests,
   `PAPERCLIP_TEST_BWRAP=/usr/bin/bwrap`).
-- `packages/adapter-utils/src/server-utils.ts` (`runChildProcess`): Fehlerbehandlung für stdin. Endet ein
-  Agentenprozess vor dem Lesen seiner Eingabe, brachte das unbehandelte `EPIPE` den ganzen Server zum Absturz.
+- ~~`packages/adapter-utils/src/server-utils.ts` (`runChildProcess`): Fehlerbehandlung für stdin (`EPIPE`).~~
+  Seit v2026.1117.0 entfällt dieser Teil: Upstream fängt `EPIPE`/`ERR_STREAM_DESTROYED` am Agenten-stdin selbst ab.
 - `server/package.json`, `ui/package.json`, `pnpm-lock.yaml`: `dompurify` ^3.4.17 (GHSA-cg2g-xh64-v4q7) und
   Storybook 10.6.2 (GHSA-f2ph-cmg5-wxc8). Fällt weg, sobald Upstream diese Versionen selbst hat. Bei
   Lockfile-Konflikt das Upstream-Lockfile nehmen und mit `pnpm install` neu auflösen. Lokal nur aus sauberem
