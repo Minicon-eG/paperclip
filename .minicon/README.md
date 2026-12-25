@@ -48,8 +48,9 @@ Standard-Branch des Forks: `minicon/main` (dort laufen die Zeitpläne).
   `PAPERCLIP_TEST_BWRAP=/usr/bin/bwrap`).
 - ~~`packages/adapter-utils/src/server-utils.ts` (`runChildProcess`): Fehlerbehandlung für stdin (`EPIPE`).~~
   Seit v2026.1117.0 entfällt dieser Teil: Upstream fängt `EPIPE`/`ERR_STREAM_DESTROYED` am Agenten-stdin selbst ab.
-- `server/package.json`, `ui/package.json`, `pnpm-lock.yaml`: `dompurify` ^3.4.17 (GHSA-cg2g-xh64-v4q7) und
-  Storybook 10.6.2 (GHSA-f2ph-cmg5-wxc8). Fällt weg, sobald Upstream diese Versionen selbst hat. Bei
+- `ui/package.json`, `pnpm-lock.yaml`: Storybook 10.6.2 (GHSA-f2ph-cmg5-wxc8). Fällt weg, sobald Upstream diese
+  Version selbst hat. Der `dompurify`-Override (GHSA-cg2g-xh64-v4q7) entfällt seit v2026.1221.0: Upstream hat
+  `dompurify` ^3.5.0. Bei
   Lockfile-Konflikt das Upstream-Lockfile nehmen und mit `pnpm install` neu auflösen. Lokal nur aus sauberem
   Zustand prüfen (`CI=true NODE_ENV=development pnpm install --frozen-lockfile`). Ein vorhandenes `node_modules`
   täuscht sonst „grün“ vor.
